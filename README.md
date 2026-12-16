@@ -38,3 +38,7 @@ A simple Login and Signup application built using Django.
 ## Git Learning
 
 This project is used to practice Git and GitHub commands.
+
+## Git Branching
+
+Git supports multiple branches for parallel development.
