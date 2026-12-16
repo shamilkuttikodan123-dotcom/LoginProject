@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Panel</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f2f2f2;
+            padding: 40px;
+        }
+
+        .adminbox {
+            width: 900px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border: 1px solid #ccc;
+        }
+
+        .admintop {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .admintitle {
+            font-size: 25px;
+        }
+
+        .logoutbutton {
+            background: #555;
+            color: white;
+            padding: 8px 12px;
+            text-decoration: none;
+        }
+
+        .searcharea {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .searchinput {
+            padding: 8px;
+            width: 300px;
+            border: 1px solid #aaa;
+        }
+
+        .searchbutton {
+            padding: 8px 15px;
+            background: #555;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .addbutton {
+            background: #555;
+            color: white;
+            padding: 8px 12px;
+            text-decoration: none;
+        }
+
+        .usertable {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .usertable th,
+        .usertable td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .usertable th {
+            background: #eee;
+        }
+
+        .editbutton {
+            background: #666;
+            color: white;
+            padding: 5px 8px;
+            text-decoration: none;
+        }
+
+        .blockbutton {
+            background: #777;
+            color: white;
+            padding: 5px 8px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .deletebutton {
+            background: #444;
+            color: white;
+            padding: 5px 8px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .paginotro {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .paginotro a {
+            background: #555;
+            color: white;
+            padding: 6px 10px;
+            text-decoration: none;
+            margin: 3px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="adminbox">
+
+
+
+    <p style="color: red;text-align: center;">
+        {{ error }}
+    </p>
+
+
+   
+
+    {% for message in messages %}
+
+        <p style="color: red;text-align: center;">
+            {{ message }}
+        </p>
+
+    {% endfor %}
+
+
+    <!-- Admin Header -->
+
+    <div class="admintop">
+
+        <h2 class="admintitle">
+            Admin Panel
+        </h2>
+
+        <a
+            href="{% url 'adminlogout' %}"
+            class="logoutbutton"
+        >
+            Logout
+        </a>
+
+    </div>
+
+
+
+    <div class="searcharea">
+
+        <form method="GET">
+
+            <input
+                type="text"
+                name="search"
+                class="searchinput"
+                placeholder="Search name"
+                value="{{ search }}"
+            >
+
+            <button
+                type="submit"
+                class="searchbutton"
+            >
+                Search
+            </button>
+
+        </form>
+
+
+        <a
+            href="{% url 'adduser' %}"
+            class="addbutton"
+        >
+            Add User
+        </a>
+
+    </div>
+
+
+    
+
+    <table class="usertable">
+
+        <thead>
+
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Actions</th>
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            {% for user in page_obj %}
+
+            <tr>
+
+                <td>
+                    {{ user.id }}
+                </td>
+
+                <td>
+                    {{ user.username }}
+                </td>
+
+                <td>
+                    {{ user.email }}
+                </td>
+
+                <td>
+
+               
+
+                    <a
+                        href="{% url 'edituser' user.id %}"
+                        class="editbutton"
+                    >
+                        Edit
+                    </a>
+
+
+                    
+
+                    <form
+                        method="POST"
+                        action="{% url 'blockuser' user.id %}"
+                        style="display:inline;"
+                    >
+
+                        {% csrf_token %}
+
+                        <button
+                            type="submit"
+                            class="blockbutton"
+                        >
+
+                            {% if user.is_active %}
+                                Block
+                            {% else %}
+                                Unblock
+                            {% endif %}
+
+                        </button>
+
+                    </form>
+
+
+            
+
+                    <form
+                        method="POST"
+                        action="{% url 'deleteuser' user.id %}"
+                        style="display:inline;"
+                    >
+
+                        {% csrf_token %}
+
+                        <button
+                            type="submit"
+                            class="deletebutton"
+                        >
+                            Delete
+                        </button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="4">
+                    No users found
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+
+    <!-- Pagination -->
+
+    <div class="paginotro">
+
+        {% if page_obj.has_previous %}
+
+            <a
+                href="?page={{ page_obj.previous_page_number }}
+                 {% if search %}&search={{search}}{% endif %}"
+            >
+                Previous
+            </a>
+
+        {% endif %}
+
+
+        <span>
+            Page {{ page_obj.number }}
+            of
+            {{ page_obj.paginator.num_pages }}
+        </span>
+
+
+        {% if page_obj.has_next %}
+
+            <a
+                href="?page={{ page_obj.next_page_number }}
+                 {% if search %}&search={{search}}{% endif %}"
+            >
+                Next
+            </a>
+
+        {% endif %}
+
+    </div>
+
+
+</div>
+
+</body>
+
+</html>

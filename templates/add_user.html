@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add User</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f2f2f2;
+            padding: 40px;
+        }
+
+        .addbox {
+            width: 400px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border: 1px solid #ccc;
+        }
+
+        .addtitle {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .addlabel {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .addinput {
+            width: 100%;
+            padding: 9px;
+            margin-bottom: 15px;
+            border: 1px solid #aaa;
+        }
+
+        .addbutton {
+            width: 100%;
+            padding: 9px;
+            background: #555;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .adderror {
+            color: red;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .backbutton {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #555;
+            text-decoration: none;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="addbox">
+
+    <h2 class="addtitle">
+        Add User
+    </h2>
+
+
+    {% if error %}
+
+        <p class="adderror">
+            {{ error }}
+        </p>
+
+    {% endif %}
+
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+
+        <label class="addlabel">
+            Username
+        </label>
+
+        <input
+            type="text"
+            name="username"
+            class="addinput"
+            placeholder="Enter username"
+            required
+        >
+
+
+        <label class="addlabel">
+            Email
+        </label>
+
+        <input
+            type="email"
+            name="email"
+            class="addinput"
+            placeholder="Enter email"
+            required
+        >
+
+
+        <label class="addlabel">
+            Password
+        </label>
+
+        <input
+            type="password"
+            name="password"
+            class="addinput"
+            placeholder="Enter password"
+            required
+        >
+
+
+        <button
+            type="submit"
+            class="addbutton"
+        >
+            Add User
+        </button>
+
+    </form>
+
+
+    <a
+        href="{% url 'adminpanel' %}"
+        class="backbutton"
+    >
+        Back to Admin Panel
+    </a>
+
+</div>
+
+</body>
+
+</html>
