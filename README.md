@@ -1,0 +1,37 @@
+
+# LoginProject
+
+A simple Login and Signup application built using Django.
+
+## Features
+
+- User Signup
+- User Login
+- User Logout
+- Django-based authentication
+
+## Technologies Used
+
+- Python
+- Django
+- HTML
+- CSS
+- SQLite3
+
+## Installation
+
+1. Clone the repository.
+
+2. Create a virtual environment.
+
+3. Install Django.
+
+   pip install django
+
+4. Run migrations.
+
+   python manage.py migrate
+
+5. Start the development server.
+
+   python manage.py runserver
