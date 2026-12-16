@@ -45,3 +45,8 @@ Git supports multiple branches for parallel development.
 ## Pull Request Practice
 
 This section is added to practice GitHub Pull Requests.
+
+
+## Git Fetch Practice
+
+Learning how git fetch works.
