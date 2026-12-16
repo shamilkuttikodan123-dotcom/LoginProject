@@ -50,3 +50,8 @@ This section is added to practice GitHub Pull Requests.
 ## Git Fetch Practice
 
 Learning how git fetch works.
+
+
+## Git Fetch Remote Practice
+
+This change is made directly on GitHub.
