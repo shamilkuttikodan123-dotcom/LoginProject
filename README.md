@@ -42,3 +42,6 @@ This project is used to practice Git and GitHub commands.
 ## Git Branching
 
 Git supports multiple branches for parallel development.
+## Pull Request Practice
+
+This section is added to practice GitHub Pull Requests.
