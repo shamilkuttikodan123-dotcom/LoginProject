@@ -35,3 +35,6 @@ A simple Login and Signup application built using Django.
 5. Start the development server.
 
    python manage.py runserver
+## Git Learning
+
+This project is used to practice Git and GitHub commands.
